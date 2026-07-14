@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>เค้ารักเตยนะ</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #ffd6e8, #ffc0dd);
+    font-family: 'Segoe UI', 'TH Sarabun New', sans-serif;
+    overflow: hidden;
+  }
+  .card {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 30px;
+    padding: 50px 40px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(255, 105, 180, 0.35);
+    backdrop-filter: blur(4px);
+    position: relative;
+  }
+  h1 {
+    color: #ffffff;
+    font-size: 2.2em;
+    text-shadow: 2px 2px 8px rgba(255, 105, 180, 0.6);
+    margin-bottom: 40px;
+  }
+  .buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    position: relative;
+  }
+  button {
+    font-size: 1.1em;
+    padding: 16px 28px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.15s ease, opacity 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+  }
+  button:hover { transform: scale(1.05); }
+  #yes {
+    background: #ff8fb3;
+    color: white;
+  }
+  #no {
+    background: #ffffff;
+    color: #ff6699;
+    position: relative;
+  }
+  .result {
+    margin-top: 30px;
+    font-size: 1.5em;
+    color: white;
+    min-height: 40px;
+    text-shadow: 1px 1px 6px rgba(255,105,180,0.5);
+  }
+  .angry-emoji {
+    position: absolute;
+    font-size: 2em;
+    animation: popAway 0.6s ease forwards;
+    pointer-events: none;
+  }
+  @keyframes popAway {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-40px) scale(1.5); }
+  }
+  .removed-msg {
+    margin-top: 15px;
+    font-size: 1em;
+    color: #fff8fb;
+    opacity: 0.9;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>เค้ารักเตยนะ 💕</h1>
+  <div class="buttons">
+    <button id="yes">รักโชเหมือนกัน</button>
+    <button id="no">มั่ยรักหรอกกก</button>
+  </div>
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+  const yesBtn = document.getElementById('yes');
+  const noBtn = document.getElementById('no');
+  const result = document.getElementById('result');
+  let noAttempts = 0;
+
+  yesBtn.addEventListener('click', () => {
+    result.textContent = "เย้~~~🥳🥳🥳🥳🥳🥳🥰🥰🥰🥰🥰";
+    yesBtn.style.transform = "scale(1.1)";
+    setTimeout(() => { yesBtn.style.transform = "scale(1)"; }, 200);
+
+    // รีเซ็ตรอบใหม่ ให้เล่นซ้ำได้เรื่อยๆ
+    noAttempts = 0;
+    noBtn.style.display = "inline-block";
+    noBtn.style.opacity = "1";
+
+    // ทำให้ข้อความและอิโมจิหายไปหลังจากขึ้นสักพัก
+    clearTimeout(window._resultTimeout);
+    window._resultTimeout = setTimeout(() => {
+      result.textContent = "";
+    }, 2000);
+  });
+
+  noBtn.addEventListener('click', (e) => {
+    noAttempts++;
+
+    if (noAttempts >= 3) {
+      noBtn.style.display = "none";
+      return;
+    }
+
+    const rect = noBtn.getBoundingClientRect();
+    const emoji = document.createElement('div');
+    emoji.className = 'angry-emoji';
+    emoji.textContent = '😡';
+    emoji.style.left = (rect.left + rect.width / 2 - 15) + 'px';
+    emoji.style.top = (rect.top - 20) + 'px';
+    emoji.style.position = 'fixed';
+    document.body.appendChild(emoji);
+    setTimeout(() => emoji.remove(), 600);
+  });
+</script>
+
+</body>
+</html>
